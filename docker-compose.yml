@@ -1,0 +1,15 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    restart: always
+    image: postgres:latest
+    ports:
+      - 5433:5432
+    environment:
+      - POSTGRES_USER=local-user
+      - POSTGRES_PASSWORD=local-password
+      - POSTGRES_DB=local
+    volumes:
+      - ./internal/storage/pg/data:/var/lib/postgresql/data
